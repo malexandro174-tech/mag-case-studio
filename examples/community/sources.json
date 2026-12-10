@@ -1,0 +1,111 @@
+{
+  "repo": "malexandro174-tech/mag-community-intelligence-agent",
+  "ref": "cfc58342ef6183daa4a1ddcd12dd6cb169d3cc86",
+  "records": {
+    "S1": {
+      "sections": [
+        "MAG Community Intelligence Agent / Key features"
+      ],
+      "path": "README.md",
+      "start": 13,
+      "end": 17,
+      "text": "- Deterministic, credential-free **Demo Mode** with 45 synthetic messages.\n- Reply-context reconstruction and canonical entity recognition.\n- Topic, sentiment, argument-quality, disagreement, and emotional-response analysis.\n- Aggregate-only Markdown reporting with no raw message or participant output.\n- OpenClaw agent and custom skill contracts."
+    },
+    "S2": {
+      "sections": [
+        "Community Intelligence Analysis / Method"
+      ],
+      "path": "skills/community-intelligence-analysis/SKILL.md",
+      "start": 18,
+      "end": 25,
+      "text": "1. Reconstruct threads from reply references; inherit a topic or entity only when the parent context is unambiguous.\n2. Normalize entity aliases into a canonical label.\n3. Identify topics and distinguish off-topic and insufficient-context events.\n4. Classify positive, negative, mixed, and neutral sentiment with an uncertainty label when evidence is weak.\n5. Classify argument quality: reasoned signals cite observable conditions, data, levels, or mechanisms; emotional signals express intensity without equivalent support.\n6. Preserve disagreements when credible positive and negative interpretations coexist.\n7. Treat reactions as audience-response context, not proof.\n8. Produce a readable report with executive picture, topics, entities, scenarios, sentiment, disagreements, emotional-versus-reasoned discussion, watch items, and summary."
+    },
+    "S3": {
+      "sections": [],
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 43,
+      "end": 53,
+      "text": "def _sentiment(text: str) -> str:\n    lowered = text.casefold()\n    plus = sum(word in lowered for word in POSITIVE)\n    minus = sum(word in lowered for word in NEGATIVE)\n    if plus and minus:\n        return \"mixed\"\n    if plus:\n        return \"positive\"\n    if minus:\n        return \"negative\"\n    return \"neutral\""
+    },
+    "S4": {
+      "sections": [],
+      "path": "data/demo_messages.json",
+      "start": 2,
+      "end": 4,
+      "text": "  {\"message_id\":1,\"timestamp\":\"2026-01-10T09:00:00Z\",\"participant\":\"P-01\",\"text\":\"NOVA earnings release showed improving revenue and margin.\",\"reactions\":4},\n  {\"message_id\":2,\"timestamp\":\"2026-01-10T09:02:00Z\",\"participant\":\"P-02\",\"reply_to\":1,\"text\":\"Bullish because revenue growth and guidance both improved.\",\"reactions\":3},\n  {\"message_id\":3,\"timestamp\":\"2026-01-10T09:04:00Z\",\"participant\":\"P-03\",\"reply_to\":1,\"text\":\"Cautious: the valuation risk is still high despite the strong release.\",\"reactions\":2},"
+    },
+    "S5": {
+      "sections": [
+        "MAG Community Intelligence Report / 📊 Executive picture"
+      ],
+      "path": "examples/demo-output/latest_report.md",
+      "start": 7,
+      "end": 7,
+      "text": "The sample contains **45** synthetic events across **18** discussion threads. Reply context was reconstructed for **27** replies."
+    },
+    "S6": {
+      "sections": [
+        "MAG Community Intelligence Report / 🏢 Entities / instruments"
+      ],
+      "path": "examples/demo-output/latest_report.md",
+      "start": 16,
+      "end": 16,
+      "text": "- **NOVA** — 16 mentions; positive 7, negative 1, mixed 3; reasoned signals 8, emotional signals 1."
+    },
+    "S7": {
+      "sections": [],
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 97,
+      "end": 106,
+      "text": "        parent = by_id.get(message.get(\"reply_to\"))\n        parent_classification = classifications_by_id.get(parent[\"message_id\"]) if parent else None\n        inherited_topic = parent_classification[\"topic\"] if parent_classification else None\n        entities = _entities(message[\"text\"])\n        if not entities and parent_classification:\n            entities = list(parent_classification[\"entities\"])\n        item = {\n            \"message_id\": message[\"message_id\"],\n            \"root\": roots[message[\"message_id\"]],\n            \"topic\": _topic(message[\"text\"], inherited_topic),"
+    },
+    "S8": {
+      "sections": [],
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 137,
+      "end": 137,
+      "text": "    disagreements = [entity for entity, data in entity_summary.items() if data[\"positive\"] and data[\"negative\"]]"
+    },
+    "S9": {
+      "sections": [
+        "MAG Community Intelligence Report / ⚖️ Disagreements"
+      ],
+      "path": "examples/demo-output/latest_report.md",
+      "start": 27,
+      "end": 29,
+      "text": "## ⚖️ Disagreements\n\nAURORA, NOVA, ORBIT"
+    },
+    "S10": {
+      "sections": [
+        "Demo Mode"
+      ],
+      "path": "docs/DEMO_MODE.md",
+      "start": 3,
+      "end": 5,
+      "text": "Run `python scripts/demo.py`. It loads only `data/demo_messages.json`, reconstructs reply chains, normalizes entities, analyses discussion signals, and writes `examples/demo-output/latest_report.md`.\n\nNo network calls, Telegram client, API key, OpenClaw runtime, source configuration, or delivery target are required. The output is deterministic and can be regenerated safely at any time."
+    },
+    "S11": {
+      "sections": [],
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 66,
+      "end": 73,
+      "text": "def _argument_kind(text: str) -> str:\n    lowered = text.casefold()\n    hits = sum(word in lowered for word in ARGUMENTS)\n    if hits >= 2:\n        return \"reasoned\"\n    if any(word in lowered for word in EMOTIONAL):\n        return \"emotional\"\n    return \"brief\""
+    },
+    "S12": {
+      "sections": [
+        "Roadmap"
+      ],
+      "path": "docs/ROADMAP.md",
+      "start": 3,
+      "end": 5,
+      "text": "- Multiple permitted community sources.\n- VK communities, RSS, and web-source adapters.\n- NocoDB or PostgreSQL aggregate storage."
+    },
+    "S13": {
+      "sections": [],
+      "path": "scripts/demo.py",
+      "start": 12,
+      "end": 17,
+      "text": "def main() -> int:\n    messages = load_demo_messages(ROOT / \"data\" / \"demo_messages.json\")\n    report = render_report(analyze_messages(messages))\n    output = ROOT / \"examples\" / \"demo-output\" / \"latest_report.md\"\n    output.parent.mkdir(parents=True, exist_ok=True)\n    output.write_text(report, encoding=\"utf-8\")"
+    }
+  }
+}

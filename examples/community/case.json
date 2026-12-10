@@ -1,0 +1,197 @@
+{
+  "title": "MAG Community Intelligence Agent",
+  "domain": "Аналитика сообществ",
+  "repo": "malexandro174-tech/mag-community-intelligence-agent",
+  "ref": "cfc58342ef6183daa4a1ddcd12dd6cb169d3cc86",
+  "theme": "blue",
+  "result_type": "Пример отчёта",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "README.md",
+      "start": 13,
+      "end": 17,
+      "kind": "documentation",
+      "quote": "Aggregate-only Markdown reporting with no raw message or participant output."
+    },
+    {
+      "id": "S2",
+      "path": "skills/community-intelligence-analysis/SKILL.md",
+      "start": 18,
+      "end": 25,
+      "kind": "documentation",
+      "quote": "Preserve disagreements when credible positive and negative interpretations coexist."
+    },
+    {
+      "id": "S3",
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 43,
+      "end": 53,
+      "kind": "implementation",
+      "quote": "plus = sum(word in lowered for word in POSITIVE)"
+    },
+    {
+      "id": "S4",
+      "path": "data/demo_messages.json",
+      "start": 2,
+      "end": 4,
+      "kind": "example",
+      "quote": "the valuation risk is still high"
+    },
+    {
+      "id": "S5",
+      "path": "examples/demo-output/latest_report.md",
+      "start": 7,
+      "end": 7,
+      "kind": "example",
+      "quote": "The sample contains **45** synthetic events across **18** discussion threads. Reply context was reconstructed for **27** replies."
+    },
+    {
+      "id": "S6",
+      "path": "examples/demo-output/latest_report.md",
+      "start": 16,
+      "end": 16,
+      "kind": "example",
+      "quote": "**NOVA** — 16 mentions; positive 7, negative 1, mixed 3"
+    },
+    {
+      "id": "S7",
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 97,
+      "end": 106,
+      "kind": "implementation",
+      "quote": "entities = list(parent_classification[\"entities\"])"
+    },
+    {
+      "id": "S8",
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 137,
+      "end": 137,
+      "kind": "implementation",
+      "quote": "if data[\"positive\"] and data[\"negative\"]"
+    },
+    {
+      "id": "S9",
+      "path": "examples/demo-output/latest_report.md",
+      "start": 27,
+      "end": 29,
+      "kind": "example",
+      "quote": "AURORA, NOVA, ORBIT"
+    },
+    {
+      "id": "S10",
+      "path": "docs/DEMO_MODE.md",
+      "start": 3,
+      "end": 5,
+      "kind": "documentation",
+      "quote": "No network calls, Telegram client, API key, OpenClaw runtime, source configuration, or delivery target are required."
+    },
+    {
+      "id": "S11",
+      "path": "src/mag_community_intelligence/pipeline.py",
+      "start": 66,
+      "end": 73,
+      "kind": "implementation",
+      "quote": "if hits >= 2:\n        return \"reasoned\""
+    },
+    {
+      "id": "S12",
+      "path": "docs/ROADMAP.md",
+      "start": 3,
+      "end": 5,
+      "kind": "plan",
+      "quote": "VK communities, RSS, and web-source adapters."
+    },
+    {
+      "id": "S13",
+      "path": "scripts/demo.py",
+      "start": 12,
+      "end": 17,
+      "kind": "implementation",
+      "quote": "report = render_report(analyze_messages(messages))"
+    }
+  ],
+  "claims": [
+    {
+      "section": "task",
+      "title": "Задача",
+      "text": "Модератор видит, какие темы занимают сообщество и где мнения расходятся. Агент собирает это в один отчёт без имён участников и цитат из переписки.",
+      "refs": [
+        "S1"
+      ]
+    },
+    {
+      "section": "ai",
+      "title": "Роль ИИ",
+      "text": "Инструкция для агента OpenClaw задаёт, как разбирать аргументы и показывать разногласия. В автономном демо решение принимает Python без вызова языковой модели. Например, тон реплики скрипт определяет по словам из двух словарей.",
+      "refs": [
+        "S2",
+        "S3",
+        "S13",
+        "S10"
+      ]
+    },
+    {
+      "section": "input",
+      "title": "Обсуждение NOVA",
+      "text": "В выборке 45 синтетических сообщений. В ветке о NOVA обсуждают рост выручки и маржи. Один из ответов указывает на риск высокой оценки компании.",
+      "refs": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "section": "output",
+      "title": "Результат",
+      "text": "В отчёте 18 веток и 27 ответов, для которых удалось восстановить контекст. Из 16 упоминаний NOVA семь получили положительную оценку, одно — отрицательную, три — смешанную.",
+      "refs": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "section": "flow",
+      "title": "Связать ответ с компанией",
+      "text": "Если в ответе нет названия компании, скрипт берёт его из сообщения, на которое ответили. Так возражение об оценке NOVA попадает в сводку по этой же компании.",
+      "refs": [
+        "S7",
+        "S4"
+      ]
+    },
+    {
+      "section": "flow",
+      "title": "Показать, где мнения разошлись",
+      "text": "Компания попадает в список разногласий, если встречаются и положительные, и отрицательные оценки. В демо этому условию отвечают AURORA, NOVA и ORBIT.",
+      "refs": [
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "section": "limits",
+      "title": "Что означает пометка «с аргументами»",
+      "text": "Для этой пометки достаточно двух слов или символов из заданного списка. По ней нельзя судить о достоверности доводов.",
+      "refs": [
+        "S11"
+      ]
+    },
+    {
+      "section": "limits",
+      "title": "Где проверен результат",
+      "text": "Локальный запуск на синтетических сообщениях воспроизвёл сохранённый в репозитории отчёт. Демо работает без подключения к Telegram и без отправки отчёта получателям.",
+      "refs": [
+        "S5",
+        "S10",
+        "S13"
+      ]
+    },
+    {
+      "section": "plan",
+      "title": "Подключить другие источники",
+      "text": "В плане развития указаны сообщества VK, RSS и веб-источники.",
+      "refs": [
+        "S12"
+      ]
+    }
+  ]
+}

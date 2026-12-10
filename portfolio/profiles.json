@@ -1,0 +1,465 @@
+{
+  "case-intake-classifier": {
+    "primary": [
+      "классификац",
+      "сортиров",
+      "маршрутиз",
+      "приоритет",
+      "эскалац",
+      "обращен",
+      "жалоб",
+      "triage",
+      "routing",
+      "classif",
+      "nocodb",
+      "support",
+      "служба поддержки",
+      "службы поддержки",
+      "сопровождени пользовател",
+      "сопровождения пользовател"
+    ],
+    "secondary": [
+      "n8n",
+      "поддержк",
+      "заявк",
+      "telegram",
+      "json",
+      "уведомлен"
+    ],
+    "fact": "Настроил процесс в n8n, где модель определяет категорию и приоритет обращения. После проверки JSON запись попадает в NocoDB, а важные случаи передаются в Telegram.",
+    "offer": "Покажу маршрут одного обращения от входа до уведомления.",
+    "questions": "Из каких каналов приходят обращения? По каким правилам нужно передавать их сотруднику?",
+    "anchor": "AI Intake Classifier — workflow n8n",
+    "visuals": [
+      {
+        "label": "Схема маршрутизации в n8n",
+        "keywords": [
+          "n8n",
+          "маршрутиз",
+          "workflow",
+          "поддержк",
+          "схем"
+        ],
+        "origin": "https://raw.githubusercontent.com/malexandro174-tech/ai-intake-classifier/901b261de4f21de52ddab5e2dce8869f9cbe35af/assets/workflow-canvas.png",
+        "path": "docs/media/proposals/intake-workflow-canvas.webp",
+        "origin_sha256": "b33ee6ff927a7b3f806cbcc409c16b618bb08cfbdaed53d8f57c3a8f7a360fb9"
+      },
+      {
+        "label": "Демонстрационный JSON с категорией и приоритетом",
+        "keywords": [
+          "классифиц",
+          "классификац",
+          "приоритет",
+          "json",
+          "категор"
+        ],
+        "origin": "https://raw.githubusercontent.com/malexandro174-tech/ai-intake-classifier/901b261de4f21de52ddab5e2dce8869f9cbe35af/assets/ai-json-response.png",
+        "path": "docs/media/proposals/intake-ai-json-response.webp",
+        "origin_sha256": "999781ffdd48ba1e7eec40cd819fbd760d31f54860fed515826a28b2359b050b"
+      },
+      {
+        "label": "Пример записи обращения в NocoDB",
+        "keywords": [
+          "nocodb",
+          "таблиц",
+          "запис",
+          "сохран"
+        ],
+        "origin": "https://raw.githubusercontent.com/malexandro174-tech/ai-intake-classifier/901b261de4f21de52ddab5e2dce8869f9cbe35af/assets/nocodb-records.png",
+        "path": "docs/media/proposals/intake-nocodb-records.webp",
+        "origin_sha256": "85bcf2fa49898354f42fa0547285e9bb5cd0b3281c0ce9a46962c76fead27a5b"
+      },
+      {
+        "label": "Пример уведомления о критическом обращении",
+        "keywords": [
+          "уведомлен",
+          "telegram",
+          "эскалац"
+        ],
+        "origin": "https://raw.githubusercontent.com/malexandro174-tech/ai-intake-classifier/901b261de4f21de52ddab5e2dce8869f9cbe35af/assets/telegram-alert.png",
+        "path": "docs/media/proposals/intake-telegram-alert.webp",
+        "origin_sha256": "8001a20e2060fa9b9a50eca8d7e138ac8dd3e231118e240962c94916b8ce59d5"
+      }
+    ]
+  },
+  "case-lead-intake": {
+    "primary": [
+      "квалификац",
+      "квалифиц",
+      "лид",
+      "qualification",
+      "брифован",
+      "fit score",
+      "пресейл",
+      "lead"
+    ],
+    "secondary": [
+      "заявк",
+      "бот",
+      "telegram",
+      "менеджер",
+      "опрос",
+      "контакт",
+      "продаж"
+    ],
+    "fact": "Собрал Telegram-ассистента для первичной квалификации заявок. Он уточняет задачу, проверяет обязательные поля и формирует карточку лида для передачи оператору.",
+    "offer": "Могу показать диалог и пример карточки на тестовой заявке.",
+    "questions": "Какие поля обязательны? Кому и в какую систему передавать квалифицированную заявку?",
+    "anchor": "рассчитывает fit score",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-lead-intake-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-lead-intake-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-feedback-reputation": {
+    "primary": [
+      "отзыв",
+      "репутац",
+      "тональност",
+      "review",
+      "reputation",
+      "feedback"
+    ],
+    "secondary": [
+      "риск",
+      "ответ",
+      "клиент",
+      "согласован",
+      "площадк",
+      "маркетплейс"
+    ],
+    "fact": "В проекте по обработке отзывов настроил оценку тональности и риска. Для сложных случаев предусмотрено согласование ответа оператором. Сценарий проверялся на тестовом источнике отзывов.",
+    "offer": "Предложу пример разбора нескольких обезличенных отзывов.",
+    "questions": "Где вы получаете отзывы? Какие ответы требуют согласования?",
+    "anchor": "SandboxReviewSource",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-feedback-reputation-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-feedback-reputation-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-meeting-intelligence": {
+    "primary": [
+      "созвон",
+      "протокол",
+      "совещан",
+      "встреч",
+      "транскри",
+      "расшифров",
+      "спикер",
+      "transcri",
+      "meeting",
+      "диаризац"
+    ],
+    "secondary": [
+      "аудио",
+      "видео",
+      "отчет",
+      "запис",
+      "поручен"
+    ],
+    "fact": "Собрал решение для разбора записей встреч. Оно разделяет спикеров, выделяет поручения и открытые вопросы, а выводы сопровождает цитатами из разговора.",
+    "offer": "Могу показать структуру протокола на коротком фрагменте записи.",
+    "questions": "В каком формате у вас записи? Какие разделы обязательны в итоговом протоколе?",
+    "anchor": "разделение спикеров",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-meeting-intelligence-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-meeting-intelligence-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-data-analyst": {
+    "primary": [
+      "xlsx",
+      "excel",
+      "csv",
+      "таблич",
+      "таблиц",
+      "дашборд",
+      "визуализ",
+      "график",
+      "pandas",
+      "диаграмм"
+    ],
+    "secondary": [
+      "аналитик",
+      "отчет",
+      "данн",
+      "метрик",
+      "docx",
+      "dashboard"
+    ],
+    "fact": "Подготовил рабочее пространство для анализа таблиц. Оно рассчитывает метрики, строит графики и формирует отчёт Word по исходным данным.",
+    "offer": "Могу показать пример анализа на небольшом фрагменте таблицы.",
+    "questions": "Как выглядит исходный файл? Какие показатели должны попасть в отчёт?",
+    "anchor": "DOCX-отчёт",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-data-analyst-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-data-analyst-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-employee-training": {
+    "primary": [
+      "аттестац",
+      "обучен",
+      "обуча",
+      "сертификац",
+      "экзамен",
+      "тренажер",
+      "training",
+      "certification"
+    ],
+    "secondary": [
+      "сотрудник",
+      "тест",
+      "telegram",
+      "курс",
+      "оценк",
+      "персонал",
+      "знани"
+    ],
+    "fact": "Собрал Telegram-ассистента для обучения сотрудников. Он выдаёт материал небольшими блоками, проводит проверку знаний и сохраняет результат прохождения.",
+    "offer": "Могу показать один учебный блок с проверочным вопросом.",
+    "questions": "Где находятся учебные материалы? По каким критериям засчитывается прохождение?",
+    "anchor": "проводит тестирование",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-employee-training-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-employee-training-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-writer-rag": {
+    "primary": [
+      "rag",
+      "qdrant",
+      "эмбеддинг",
+      "векторн",
+      "базе знан",
+      "база знан",
+      "базой знан",
+      "базу знан",
+      "семантическ",
+      "поиск по документ",
+      "retrieval"
+    ],
+    "secondary": [
+      "источник",
+      "поиск",
+      "документ",
+      "ответ",
+      "корпус",
+      "книг"
+    ],
+    "fact": "В Writer OS реализовал поиск по отдельной базе знаний с Qdrant и BGE-M3. Результат содержит подходящие фрагменты и информацию об их релевантности.",
+    "offer": "Могу показать поиск фрагмента по тестовому вопросу.",
+    "questions": "Какие документы будут источниками? Нужно ли показывать пользователю цитату и ссылку?",
+    "anchor": "локальные embeddings BGE-M3",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-writer-rag-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-writer-rag-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-commercial-funnel": {
+    "primary": [
+      "лидогенерац",
+      "поиск заказ",
+      "подбор заказ",
+      "воронк",
+      "shortlist",
+      "поиск лид",
+      "поиска заказ",
+      "фриланс"
+    ],
+    "secondary": [
+      "продаж",
+      "источник",
+      "мониторинг",
+      "оценк",
+      "заказ"
+    ],
+    "fact": "В проекте мониторинга заказов собрал процесс отбора заявок в короткий список с оценкой соответствия и риска. Для контроля источников предусмотрены метрики.",
+    "offer": "Могу показать критерии отбора на одном примере.",
+    "questions": "Какие источники учитывать? По каким признакам заказ попадает в приоритет?",
+    "anchor": "Fit/Risk-пайплайн",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-commercial-funnel-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-commercial-funnel-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-n8n-engineering": {
+    "primary": [
+      "диагностик",
+      "self-test",
+      "отлад",
+      "бэкап",
+      "резервн",
+      "восстанов",
+      "починить",
+      "починка",
+      "протестировать workflow",
+      "тестирование workflow"
+    ],
+    "secondary": [
+      "n8n",
+      "workflow",
+      "автоматизац",
+      "сценари",
+      "ошибк",
+      "ремонт"
+    ],
+    "fact": "Разработал инструменты проверки n8n-сценариев с самотестированием, отчётами и резервными копиями. Это позволяет воспроизвести ошибку на отдельной копии процесса.",
+    "offer": "Могу начать с разбора одного проблемного выполнения.",
+    "questions": "Какой workflow даёт сбой? Есть ли пример запуска с ожидаемым результатом?",
+    "anchor": "self-test",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-n8n-engineering-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-n8n-engineering-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-public-consultant": {
+    "primary": [
+      "faq",
+      "виджет",
+      "частые вопрос",
+      "часто задаваем",
+      "чат на сайт",
+      "консультант на сайт",
+      "виджета",
+      "widget"
+    ],
+    "secondary": [
+      "ответ",
+      "сайт",
+      "консультант",
+      "поиск",
+      "форм",
+      "fastapi"
+    ],
+    "fact": "Собрал для сайта FAQ-консультанта с веб-виджетом. В первой версии поиск по текстовым записям возвращал готовый ответ и ссылку на источник.",
+    "offer": "Могу показать, как посетитель проходит от вопроса к материалу портфолио.",
+    "questions": "Какие вопросы задают чаще всего? Когда нужно передать посетителя человеку?",
+    "anchor": "поиск по совпадению токенов",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/case-public-consultant-overview.webp",
+        "label": "Карточка кейса — задача и решение",
+        "keywords": []
+      },
+      {
+        "path": "docs/media/proposals/case-public-consultant-detail.webp",
+        "label": "Карточка кейса — результаты и границы",
+        "keywords": []
+      }
+    ]
+  },
+  "case-community": {
+    "primary": [
+      "сообществ",
+      "обсужден",
+      "дискусс",
+      "веток",
+      "ветки",
+      "ветк",
+      "community",
+      "openclaw",
+      "телеграм-чат",
+      "чата telegram",
+      "телеграм-чата",
+      "группового чата"
+    ],
+    "secondary": [
+      "аналитик",
+      "сводк",
+      "тем",
+      "аргумент",
+      "отчет",
+      "telegram",
+      "чат"
+    ],
+    "fact": "Собрал демо анализа обсуждений сообщества. Оно связывает ответы с контекстом и показывает темы и разногласия в агрегированном отчёте. Пример проверен на синтетических сообщениях.",
+    "offer": "Могу показать, как из ветки обсуждения получается фрагмент отчёта.",
+    "questions": "Какие источники обсуждений учитывать? Какие темы или сигналы важны в сводке?",
+    "anchor": "18 веток",
+    "visuals": [
+      {
+        "path": "docs/media/proposals/community-overview.webp",
+        "label": "Страница кейса с примером обсуждения",
+        "keywords": [
+          "обсужден",
+          "тем",
+          "чат"
+        ]
+      },
+      {
+        "path": "docs/media/proposals/community-detail.webp",
+        "label": "Фрагмент проверенного отчёта",
+        "keywords": [
+          "сводк",
+          "отчет",
+          "анализ"
+        ]
+      }
+    ]
+  }
+}

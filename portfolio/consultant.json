@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "repository": "malexandro174-tech/ai-automation-portfolio-consultant",
+  "revision": "3f496ff733cb60cbbf69336b41a86c8c25f601bd",
+  "corpus": "1.0.2",
+  "cases": [
+    {
+      "case_id": "case-commercial-funnel",
+      "title": "Commercial Funnel Observability",
+      "tags": [
+        "Python",
+        "PostgreSQL",
+        "observability",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-commercial-funnel.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 25,
+          "end": 26,
+          "text": "Несколько источников заказов требуют понятного пути от поиска и оценки до shortlist, а также контроля состояния источников и обработки."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 27,
+          "end": 28,
+          "text": "Commercial Funnel Observability использует read-only discovery, Fit/Risk-пайплайн и shortlist. Добавлены correlation ID, структурированные redacted events, PostgreSQL-метрики и source health."
+        },
+        {
+          "heading": "Границы",
+          "start": 29,
+          "end": 30,
+          "text": "Отклики не отправляются автоматически. Система не является автономным sales closer и не гарантирует заключение сделок. Клиентские данные и приватные коммерческие сообщения не включаются в публичный кейс."
+        }
+      ]
+    },
+    {
+      "case_id": "case-data-analyst",
+      "title": "AI Data Analyst Workspace",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "DeepSeek",
+        "Docker",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-data-analyst.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Табличные данные требуют просмотра структуры, расчёта метрик, построения графиков и подготовки отчёта. Разрозненные инструменты усложняют этот процесс."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "AI Data Analyst Workspace объединяет загрузку CSV, XLSX, XLS и JSON, проверяемый анализ данных, графики и отчёты. Поддерживаются PNG, JPEG и WEBP для visual analysis."
+        },
+        {
+          "heading": "Возможности",
+          "start": 31,
+          "end": 32,
+          "text": "Локальные инструменты вычисляют структуру, пропуски, уникальные значения и числовые метрики. Есть line, bar, histogram, scatter и pie charts. DOCX-отчёт и Markdown summary регистрируются как скачиваемые артефакты."
+        },
+        {
+          "heading": "Безопасность и ограничения",
+          "start": 33,
+          "end": 34,
+          "text": "LLM получает ограниченный data context и формирует валидированный план. Pandas, matplotlib и python-docx выполняют расчёты; произвольный код модели не исполняется. Файлы изолированы по сессии, полный набор данных не передаётся LLM."
+        }
+      ]
+    },
+    {
+      "case_id": "case-employee-training",
+      "title": "AI Employee Training & Certification Assistant",
+      "tags": [
+        "Telegram",
+        "PostgreSQL",
+        "DeepSeek",
+        "Python",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-employee-training.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Внутренние правила могут оставаться в документах без измеримой проверки того, что сотрудник их понял."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "AI Employee Training & Certification Assistant ведёт сотрудника по коротким learning-блокам, отвечает по материалу, проводит тестирование и даёт обратную связь. Интерфейс работает в Telegram."
+        },
+        {
+          "heading": "Результаты",
+          "start": 31,
+          "end": 32,
+          "text": "Система использует пять настраиваемых вопросов, explainable score и статусы CERTIFIED, RETRAINING_RECOMMENDED и NOT_READY. PostgreSQL сохраняет сессии и результаты, поддерживая восстановление активного диалога."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 33,
+          "end": 34,
+          "text": "Telegram и LLM доступны через Credential / Access Broker. Ответы ограничены переданным материалом. Публичное описание не подтверждает текущего заказчика, массовое production-внедрение или юридическую силу сертификата."
+        }
+      ]
+    },
+    {
+      "case_id": "case-feedback-reputation",
+      "title": "AI Customer Feedback & Reputation Agent",
+      "tags": [
+        "DeepSeek",
+        "PostgreSQL",
+        "Docker",
+        "Broker",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-feedback-reputation.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Клиентские отзывы нужно классифицировать по тональности и риску, подготовить ответ и передать сложные или опасные случаи оператору."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "AI Customer Feedback & Reputation Agent принимает отзывы через SandboxReviewSource. Rule-prefilter и DeepSeek классифицируют тональность и риск. PostgreSQL хранит очередь, попытки и состояния обработки."
+        },
+        {
+          "heading": "Контроль ответа",
+          "start": 31,
+          "end": 32,
+          "text": "Политики ответа — AUTO_SAFE, APPROVAL_REQUIRED и BLOCKED. Рискованные обращения требуют контроля; уведомления ограничены зарегистрированным TEST-target через Broker. Операторская сводка показывает операционное состояние."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 33,
+          "end": 34,
+          "text": "Первый источник является sandbox. Кейс не подтверждает готовое подключение к произвольному marketplace и не доказывает автоматическую публикацию ответов реальным клиентам. Для новой интеграции нужно уточнить источник отзывов и правила согласования."
+        }
+      ]
+    },
+    {
+      "case_id": "case-intake-classifier",
+      "title": "AI Intake Classifier",
+      "tags": [
+        "n8n",
+        "NocoDB",
+        "Telegram",
+        "JSON",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-intake-classifier.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Ручная классификация обращений замедляет triage и может пропустить срочные жалобы. Нужны понятная категория, приоритет и маршрут обработки."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "AI Intake Classifier — workflow n8n: webhook, AI-классификация, JSON validation, приоритет, routing, NocoDB и Telegram alert. Категории включают Lead, Support, Complaint и Product Question."
+        },
+        {
+          "heading": "Результат",
+          "start": 31,
+          "end": 32,
+          "text": "Workflow выдаёт структурированную запись с приоритетом low, normal, high или critical. Жалобы и критические случаи могут эскалироваться в Telegram. Экспорт workflow предназначен для повторного использования без встроенных секретов."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 33,
+          "end": 34,
+          "text": "CRM adapters, SLA routing и analytics dashboard перечислены в roadmap. Эти функции не следует объявлять уже реализованными. Не заявляется измеренный рост продаж или точность классификации без отдельного результата тестов."
+        }
+      ]
+    },
+    {
+      "case_id": "case-lead-intake",
+      "title": "AI Lead Intake & Qualification Assistant",
+      "tags": [
+        "Telegram",
+        "SQLite",
+        "Broker",
+        "DeepSeek",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-lead-intake.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Первичный сбор обращений требует уточнить задачу, контакты и желаемый результат, проверить полноту и передать структурированный лид оператору."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "AI Lead Intake & Qualification Assistant ведёт Telegram-диалог, валидирует данные, рассчитывает fit score и сохраняет заявки и сессии в SQLite. Доступны команды /start, /reset и /help."
+        },
+        {
+          "heading": "Данные и передача",
+          "start": 31,
+          "end": 32,
+          "text": "Обязательные поля — имя, контакт, задача и желаемый результат. Необязательные ответы можно пропустить или отметить как неизвестные. Карточка лида передаётся через ограниченный Credential / Access Broker."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 33,
+          "end": 34,
+          "text": "README описывает TEST-delivery в зарегистрированную цель. Это не подтверждение массовой production-рассылки, текущего клиента или внедрения в конкретную CRM. При недоступном Broker запрос безопасно завершается ошибкой."
+        }
+      ]
+    },
+    {
+      "case_id": "case-meeting-intelligence",
+      "title": "AI Meeting Intelligence & Audit Assistant",
+      "tags": [
+        "AssemblyAI",
+        "DeepSeek",
+        "Telegram",
+        "PostgreSQL",
+        "Docker",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-meeting-intelligence.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 29,
+          "end": 30,
+          "text": "После созвонов решения, обязательства, следующие действия, риски и ответственные теряются в записи встречи или ручных заметках."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 31,
+          "end": 32,
+          "text": "AI Meeting Intelligence & Audit Assistant обрабатывает аудио и видео: транскрипт, разделение спикеров, AI-анализ и структурированный отчёт. AssemblyAI используется для речевого контура, DeepSeek — для анализа."
+        },
+        {
+          "heading": "Результаты обработки",
+          "start": 33,
+          "end": 34,
+          "text": "Система извлекает решения, действия, риски, обязательства и открытые вопросы. Выводы сопровождаются цитатами-доказательствами. Состояние хранится в PostgreSQL, результаты доступны в Telegram и операторском web-интерфейсе."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 35,
+          "end": 36,
+          "text": "Публичный кейс описывает возможности продукта, а не раскрывает записи клиентов. Наличие инструмента не гарантирует точность любого аудио или бизнес-результат. Для новой задачи нужно уточнить формат записи, участников и ожидаемый отчёт."
+        }
+      ]
+    },
+    {
+      "case_id": "case-n8n-engineering",
+      "title": "N8N Engineer: тестирование workflow",
+      "tags": [
+        "n8n",
+        "PowerShell",
+        "REST API",
+        "JSON",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-n8n-engineering.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 27,
+          "end": 28,
+          "text": "Изменения workflow требуют проверяемой диагностики и валидации. Техническая ошибка сама по себе не объясняет корневую причину."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 29,
+          "end": 30,
+          "text": "N8N Engineer — reusable-инструментарий с self-test, отчётами, резервными копиями и контролируемой диагностикой перед ремонтом. Используются n8n, PowerShell, REST API и JSON."
+        },
+        {
+          "heading": "Границы",
+          "start": 31,
+          "end": 32,
+          "text": "Восстановление и тестирование ограничены полномочиями и безопасностью. Публичный кейс не раскрывает Credentials, workflow с личными данными или инструкции доступа к production. Наличие инструментария не означает разрешение на разрушительные операции."
+        }
+      ]
+    },
+    {
+      "case_id": "case-public-consultant",
+      "title": "Public FAQ / AI Consultant",
+      "tags": [
+        "FastAPI",
+        "Docker",
+        "Nginx",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-public-consultant.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 25,
+          "end": 26,
+          "text": "Посетителю портфолио нужен первый ответ о компетенциях, реализованных кейсах и процессе без выдуманных цен, сроков и гарантий."
+        },
+        {
+          "heading": "Реализованное решение v1",
+          "start": 27,
+          "end": 28,
+          "text": "Историческая версия Public FAQ / AI Consultant работала на ai.mag-astro.ru через FastAPI и web-виджет. Она использовала структурированные FAQ и текстовые записи, поиск по совпадению токенов и извлечение готового ответа."
+        },
+        {
+          "heading": "Память и передача интереса",
+          "start": 29,
+          "end": 30,
+          "text": "Есть ограниченная анонимная process-local память, fallback и защита от некоторых prompt injection запросов. Коммерческий интерес показывает кнопку существующей формы; заявка отправляется только пользователем."
+        },
+        {
+          "heading": "Ограничения",
+          "start": 31,
+          "end": 32,
+          "text": "Историческая версия FAQ v1 не использовала embeddings, векторную базу или LLM-generation. Её API возвращал ссылки на исходные материалы, а виджет не показывал полноценный список citations. Этот раздел описывает предшественник продукта; текущий публичный RAG v2 описан в README репозитория."
+        }
+      ]
+    },
+    {
+      "case_id": "case-writer-rag",
+      "title": "Writer OS RAG",
+      "tags": [
+        "Qdrant",
+        "BGE-M3",
+        "n8n",
+        "Docker",
+        "portfolio"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-writer-rag.md",
+      "sections": [
+        {
+          "heading": "Назначение",
+          "start": 27,
+          "end": 28,
+          "text": "Writer OS RAG демонстрирует контролируемую индексацию и поиск по отдельной базе знаний. Это подтверждённый RAG-кейс, отличный от публичного FAQ v1."
+        },
+        {
+          "heading": "Реализация",
+          "start": 29,
+          "end": 30,
+          "text": "Используются Qdrant, локальные embeddings BGE-M3, index/query workflow и контракты источников. Ответ включает фрагменты и информацию о релевантности."
+        },
+        {
+          "heading": "Изоляция",
+          "start": 31,
+          "end": 32,
+          "text": "Корпус Writer OS относится к отдельной предметной области. Он не смешивается с коммерческим портфолио и не служит источником фактов о клиентах. В публичный консультант не переносятся приватные материалы автора или внутренние collection identifiers."
+        }
+      ]
+    }
+  ]
+}

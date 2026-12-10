@@ -1,0 +1,4 @@
+interface:
+  display_name: "Страница кейса"
+  short_description: "Оформить подтверждённые факты в HTML-кейс"
+  default_prompt: "Примени $render-portfolio-case к этой карточке фактов."

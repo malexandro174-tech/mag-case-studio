@@ -1,0 +1,4 @@
+interface:
+  display_name: "Факты проекта"
+  short_description: "Собрать карточку фактов из репозитория GitHub"
+  default_prompt: "Примени $extract-case-evidence к этому репозиторию для портфолио."

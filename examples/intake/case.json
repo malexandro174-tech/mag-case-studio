@@ -1,0 +1,182 @@
+{
+  "title": "AI Intake Classifier",
+  "domain": "Автоматизация поддержки",
+  "repo": "malexandro174-tech/ai-intake-classifier",
+  "ref": "901b261de4f21de52ddab5e2dce8869f9cbe35af",
+  "theme": "green",
+  "result_type": "Ожидаемый результат",
+  "sources": [
+    {
+      "id": "S1",
+      "path": "README.md",
+      "start": 18,
+      "end": 18,
+      "kind": "documentation",
+      "quote": "Manual intake triage makes teams read every request"
+    },
+    {
+      "id": "S2",
+      "path": "docs/architecture.md",
+      "start": 27,
+      "end": 27,
+      "kind": "documentation",
+      "quote": "The LLM is constrained to a compact JSON contract."
+    },
+    {
+      "id": "S3",
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 143,
+      "end": 143,
+      "kind": "implementation",
+      "quote": "Parse and validate AI JSON"
+    },
+    {
+      "id": "S4",
+      "path": "examples/request_complaint.json",
+      "start": 4,
+      "end": 4,
+      "kind": "example",
+      "quote": "I was charged twice and my account is now blocked."
+    },
+    {
+      "id": "S5",
+      "path": "README.md",
+      "start": 56,
+      "end": 56,
+      "kind": "example",
+      "quote": "`Жалоба` / `high` or `critical`"
+    },
+    {
+      "id": "S6",
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 270,
+      "end": 270,
+      "kind": "implementation",
+      "quote": "Switch direction"
+    },
+    {
+      "id": "S7",
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 387,
+      "end": 387,
+      "kind": "implementation",
+      "quote": "Save in NocoDB"
+    },
+    {
+      "id": "S8",
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 433,
+      "end": 433,
+      "kind": "implementation",
+      "quote": "Alert required?"
+    },
+    {
+      "id": "S9",
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 450,
+      "end": 450,
+      "kind": "implementation",
+      "quote": "Telegram critical alert"
+    },
+    {
+      "id": "S10",
+      "path": "README.md",
+      "start": 77,
+      "end": 77,
+      "kind": "plan",
+      "quote": "CRM adapters"
+    },
+    {
+      "id": "S11",
+      "path": "README.md",
+      "start": 64,
+      "end": 64,
+      "kind": "documentation",
+      "quote": "Configure an OpenAI-compatible LLM credential, NocoDB credential, and Telegram bot credential in n8n."
+    },
+    {
+      "id": "S12",
+      "path": "README.md",
+      "start": 25,
+      "end": 25,
+      "kind": "documentation",
+      "quote": "Webhook → AI Classification → JSON Validation → Priority → Routing → NocoDB → Telegram Alert"
+    }
+  ],
+  "claims": [
+    {
+      "section": "task",
+      "title": "Задача",
+      "text": "Когда заявки и жалобы приходят в одну очередь, сотруднику приходится разбирать их вручную. Этот процесс в n8n распределяет обращения и передаёт важные случаи команде.",
+      "refs": [
+        "S1",
+        "S12"
+      ]
+    },
+    {
+      "section": "ai",
+      "title": "Роль ИИ",
+      "text": "Модель читает обращение и предлагает категорию и приоритет. Узел n8n проверяет ответ в формате JSON и передаёт значения в правила маршрутизации.",
+      "refs": [
+        "S2",
+        "S3",
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "section": "input",
+      "title": "Жалоба",
+      "text": "Клиент сообщает о двойном списании и блокировке аккаунта.",
+      "refs": [
+        "S4"
+      ]
+    },
+    {
+      "section": "output",
+      "title": "Результат",
+      "text": "Для этого примера указан класс «Жалоба» и один из двух приоритетов — высокий или критический.",
+      "refs": [
+        "S5"
+      ]
+    },
+    {
+      "section": "flow",
+      "title": "Выбрать направление",
+      "text": "После проверки ответа узел Switch направляет запись в соответствующую ветку.",
+      "refs": [
+        "S3",
+        "S6",
+        "S12"
+      ]
+    },
+    {
+      "section": "flow",
+      "title": "Сохранить и уведомить",
+      "text": "Процесс записывает обращение в NocoDB. Отдельное условие определяет, нужно ли отправить уведомление в Telegram.",
+      "refs": [
+        "S7",
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "section": "limits",
+      "title": "Что показано на примере",
+      "text": "Категория и варианты приоритета взяты из таблицы ожидаемых ответов. Для выполнения живого сценария нужны настроенные подключения.",
+      "refs": [
+        "S5",
+        "S11"
+      ]
+    },
+    {
+      "section": "plan",
+      "title": "Интеграция с CRM",
+      "text": "Адаптеры CRM перечислены в плане развития. В текущем сценарии для записи обращения используется NocoDB.",
+      "refs": [
+        "S7",
+        "S10"
+      ]
+    }
+  ]
+}

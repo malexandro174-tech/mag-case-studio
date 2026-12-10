@@ -1,0 +1,102 @@
+{
+  "repo": "malexandro174-tech/ai-intake-classifier",
+  "ref": "901b261de4f21de52ddab5e2dce8869f9cbe35af",
+  "records": {
+    "S1": {
+      "sections": [
+        "AI Intake Classifier / Why it matters"
+      ],
+      "path": "README.md",
+      "start": 18,
+      "end": 18,
+      "text": "Manual intake triage makes teams read every request, decide who should handle it, estimate urgency, and copy the result into a system of record. That work slows down responses and makes urgent complaints easier to miss."
+    },
+    "S2": {
+      "sections": [
+        "Architecture"
+      ],
+      "path": "docs/architecture.md",
+      "start": 27,
+      "end": 27,
+      "text": "The LLM is constrained to a compact JSON contract. The validation step accepts only the documented categories and priorities; malformed model output falls back safely instead of being routed as an arbitrary instruction."
+    },
+    "S3": {
+      "sections": [],
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 143,
+      "end": 143,
+      "text": "      \"name\": \"Parse and validate AI JSON\","
+    },
+    "S4": {
+      "sections": [],
+      "path": "examples/request_complaint.json",
+      "start": 4,
+      "end": 4,
+      "text": "  \"request\": \"I was charged twice and my account is now blocked.\""
+    },
+    "S5": {
+      "sections": [
+        "AI Intake Classifier / Demo payloads"
+      ],
+      "path": "README.md",
+      "start": 56,
+      "end": 56,
+      "text": "| Complaint | [request_complaint.json](examples/request_complaint.json) | `Жалоба` / `high` or `critical` |"
+    },
+    "S6": {
+      "sections": [],
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 270,
+      "end": 270,
+      "text": "      \"name\": \"Switch direction\","
+    },
+    "S7": {
+      "sections": [],
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 387,
+      "end": 387,
+      "text": "      \"name\": \"Save in NocoDB\","
+    },
+    "S8": {
+      "sections": [],
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 433,
+      "end": 433,
+      "text": "      \"name\": \"Alert required?\","
+    },
+    "S9": {
+      "sections": [],
+      "path": "workflow/AI_Intake_Classifier_v1.0.json",
+      "start": 450,
+      "end": 450,
+      "text": "      \"name\": \"Telegram critical alert\","
+    },
+    "S10": {
+      "sections": [
+        "AI Intake Classifier / Roadmap"
+      ],
+      "path": "README.md",
+      "start": 77,
+      "end": 77,
+      "text": "- CRM adapters"
+    },
+    "S11": {
+      "sections": [
+        "AI Intake Classifier / Quick start"
+      ],
+      "path": "README.md",
+      "start": 64,
+      "end": 64,
+      "text": "2. Configure an OpenAI-compatible LLM credential, NocoDB credential, and Telegram bot credential in n8n."
+    },
+    "S12": {
+      "sections": [
+        "AI Intake Classifier / What it does"
+      ],
+      "path": "README.md",
+      "start": 25,
+      "end": 25,
+      "text": "Webhook → AI Classification → JSON Validation → Priority → Routing → NocoDB → Telegram Alert"
+    }
+  }
+}
