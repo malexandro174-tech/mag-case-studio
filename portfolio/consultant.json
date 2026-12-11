@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "malexandro174-tech/ai-automation-portfolio-consultant",
-  "revision": "3f496ff733cb60cbbf69336b41a86c8c25f601bd",
-  "corpus": "1.0.2",
+  "revision": "6d3b59b797e1d92bf155cfb7ff16080be397c581",
+  "corpus": "1.0.3",
   "cases": [
     {
       "case_id": "case-commercial-funnel",
@@ -13,7 +13,7 @@
         "observability",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-commercial-funnel.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-commercial-funnel.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -45,7 +45,7 @@
         "Docker",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-data-analyst.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-data-analyst.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -83,7 +83,7 @@
         "Python",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-employee-training.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-employee-training.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -121,7 +121,7 @@
         "Broker",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-feedback-reputation.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-feedback-reputation.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -159,7 +159,7 @@
         "JSON",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-intake-classifier.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-intake-classifier.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -197,7 +197,7 @@
         "DeepSeek",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-lead-intake.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-lead-intake.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -236,7 +236,7 @@
         "Docker",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-meeting-intelligence.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-meeting-intelligence.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -274,7 +274,7 @@
         "JSON",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-n8n-engineering.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-n8n-engineering.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -305,7 +305,7 @@
         "Nginx",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-public-consultant.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-public-consultant.md",
       "sections": [
         {
           "heading": "Проблема",
@@ -334,6 +334,82 @@
       ]
     },
     {
+      "case_id": "case-stock-cover-alerts",
+      "title": "Контроль остатков WB и Ozon",
+      "tags": [
+        "остатки",
+        "артикулы",
+        "маркетплейсы",
+        "пополнение",
+        "сверка"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-stock-cover-alerts.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 22,
+          "end": 23,
+          "text": "Руководитель продаж вручную сверяет остатки с продажами и рискует заметить дефицит после срока заказа новой партии."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 24,
+          "end": 25,
+          "text": "Панель объединяет нормализованные выгрузки WB и Ozon, считает запас в днях и останавливает прогноз для строк, которые расходятся с независимым контрольным отчётом."
+        },
+        {
+          "heading": "Безопасность и ограничения",
+          "start": 26,
+          "end": 27,
+          "text": "Продемонстрированы синтетические CSV, сверка независимых источников и локальный журнал. Получение данных из живых кабинетов маркетплейсов и доставка сообщения в рабочий чат здесь не проверялись."
+        },
+        {
+          "heading": "Материалы проекта",
+          "start": 29,
+          "end": 30,
+          "text": "[Репозиторий, раскадровка и результаты прогона](https://github.com/malexandro174-tech/marketplace-stock-control/blob/a74841c53d33b9e4620604a63125ab68a79f7113/README.md)"
+        }
+      ]
+    },
+    {
+      "case_id": "case-telegram-price-desk",
+      "title": "Прайсбюро — Telegram-бот по прайсу",
+      "tags": [
+        "Telegram",
+        "прайс-лист",
+        "расчёт заявки",
+        "стоматология",
+        "голос"
+      ],
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-telegram-price-desk.md",
+      "sections": [
+        {
+          "heading": "Проблема",
+          "start": 22,
+          "end": 23,
+          "text": "Клиент присылает заявку своими словами или голосом. Менеджеру нужен расчёт по текущему прайсу и подтверждение клиента перед записью сделки."
+        },
+        {
+          "heading": "Реализованное решение",
+          "start": 24,
+          "end": 25,
+          "text": "Прайсбюро принимает запрос на стройматериалы, предлагает аналог с согласия клиента и считает заказ по загруженному прайсу. Второй сценарий показывает стоимость услуги и резервирует демонстрационное время."
+        },
+        {
+          "heading": "Безопасность и ограничения",
+          "start": 26,
+          "end": 27,
+          "text": "Пройден локальный сценарий и проверена русская голосовая заявка. Полноценный обмен сообщениями в реальном Telegram на этой приёмке не подтверждён. Прайс клиники демонстрационный."
+        },
+        {
+          "heading": "Материалы проекта",
+          "start": 29,
+          "end": 30,
+          "text": "[Репозиторий, раскадровка и результаты прогона](https://github.com/malexandro174-tech/telegram-price-desk/blob/7738b9198071df6e0ed68eee64365b90f1aecd2f/README.md)"
+        }
+      ]
+    },
+    {
       "case_id": "case-writer-rag",
       "title": "Writer OS RAG",
       "tags": [
@@ -343,7 +419,7 @@
         "Docker",
         "portfolio"
       ],
-      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/3f496ff733cb60cbbf69336b41a86c8c25f601bd/knowledge/public/case-writer-rag.md",
+      "source": "https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/6d3b59b797e1d92bf155cfb7ff16080be397c581/knowledge/public/case-writer-rag.md",
       "sections": [
         {
           "heading": "Назначение",

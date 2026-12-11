@@ -25,10 +25,12 @@ python proposal.py --file brief.txt --out proposal-output
 | Итоги обсуждения сообщества | MAG Community Intelligence Agent | Сценарий и цифры источника на синтетических данных |
 | Протокол по записи встречи | AI Meeting Intelligence & Audit Assistant | Задача и решение, фрагмент описания результатов |
 | Поиск с цитатами по базе документов | Writer OS RAG | Карточки с выдержками из опубликованного описания |
+| Telegram-бот рассчитывает заказ по прайсу | [Прайсбюро](https://github.com/malexandro174-tech/telegram-price-desk) | Расчёт с доставкой и журнал подтверждённых обращений |
+| Контроль запасов WB и Ozon | [Контроль остатков](https://github.com/malexandro174-tech/marketplace-stock-control) | Карточка артикула и сверка источников |
 
 ### Связь с Portfolio Consultant
 
-В комплекте десять публичных карточек из корпуса консультанта 1.0.2 и один собственный кейс Studio. [Экспортёр Portfolio Consultant](https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/main/tools/export_case_studio.py) сверяет SHA-256 с манифестом и сохраняет `case_id`, текст, источник и номера строк. Готовый экспорт находится в `portfolio/consultant.json`. По умолчанию поиск локальный, включая работу с текстом заказа.
+В комплекте двенадцать публичных карточек из корпуса консультанта 1.0.3 и один собственный кейс Studio. [Экспортёр Portfolio Consultant](https://github.com/malexandro174-tech/ai-automation-portfolio-consultant/blob/main/tools/export_case_studio.py) сверяет SHA-256 с манифестом и сохраняет `case_id`, текст, источник и номера строк. Готовый экспорт находится в `portfolio/consultant.json`. По умолчанию поиск локальный, включая работу с текстом заказа.
 
 Для обновления выполните в клоне консультанта `python tools/export_case_studio.py --out portfolio-cases.json`, затем передайте файл в Studio через `--catalog ПУТЬ`. Для нового профиля добавьте проверенную выдержку, тематические признаки и изображения в `portfolio/profiles.json`. Сохранённый JSON ответа API Solution Matcher можно передать через `--matcher-result ПУТЬ`. Его идентификаторы помогают разрешить близкие совпадения, если в карточках есть основания.
 
